@@ -1,7 +1,12 @@
 <?php
 
 function calculateStats($numbers) {
+
+    if ($numbers == null) {
+        throw new InvalidArgumentException("Array is null!");
+    }
     if (!is_array($numbers)) {
+
         throw new InvalidArgumentException('Input must be an array');
     }    
 
@@ -22,6 +27,7 @@ function calculateStats($numbers) {
     
     foreach ($numbers as $value) {
         if (!is_numeric($value)) {
+
             throw new InvalidArgumentException("Non-numeric value found: " . var_export($value, true));
         }
         
